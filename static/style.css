@@ -1,0 +1,360 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --secondary: #6c757d;
+    --success: #28a745;
+    --danger: #dc3545;
+    --light: #f8f9fa;
+    --dark: #343a40;
+    --border: #dee2e6;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+html,
+body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    max-width: 800px;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+}
+
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.header p {
+    font-size: 16px;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+.main-content {
+    flex: 1;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.upload-section {
+    text-align: center;
+}
+
+.upload-box {
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--light);
+}
+
+.upload-box:hover {
+    border-color: var(--primary);
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+.upload-box.drag-over {
+    border-color: var(--primary);
+    background-color: rgba(0, 123, 255, 0.1);
+    transform: scale(1.02);
+}
+
+.upload-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.upload-box h2 {
+    color: var(--dark);
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.upload-box p {
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+.file-info {
+    color: var(--secondary);
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.preview-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.image-preview {
+    max-width: 100%;
+    max-height: 400px;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.controls,
+.error-message {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-upload {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-upload:hover {
+    background-color: var(--primary-dark);
+    box-shadow: var(--shadow);
+}
+
+.btn-upload:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background-color: var(--light);
+    color: var(--dark);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background-color: var(--border);
+}
+
+.results-section {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.spinner {
+    border: 4px solid var(--light);
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loading p {
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+.top-prediction {
+    background: var(--light);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.top-prediction h3,
+.all-predictions h3 {
+    color: var(--dark);
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.prediction-card {
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid var(--success);
+}
+
+.class-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.confidence-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--success) 100%);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.confidence-text {
+    font-size: 12px;
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+.all-predictions {
+    background: var(--light);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.predictions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.prediction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.prediction-item .class-name {
+    flex: 1;
+    margin-bottom: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.prediction-item .confidence {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.error-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.error-message {
+    background: #fee;
+    border: 1px solid var(--danger);
+    border-radius: 8px;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.error-message p {
+    color: var(--danger);
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.footer {
+    background: var(--light);
+    border-top: 1px solid var(--border);
+    padding: 15px;
+    text-align: center;
+    color: var(--secondary);
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+    }
+    .header {
+        padding: 25px 20px;
+    }
+    .header h1 {
+        font-size: 24px;
+    }
+    .header p {
+        font-size: 14px;
+    }
+    .main-content {
+        padding: 25px 20px;
+    }
+    .upload-box {
+        padding: 25px;
+    }
+    .upload-icon {
+        width: 36px;
+        height: 36px;
+    }
+    .btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}

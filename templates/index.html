@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Recognition System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Image Recognition System</h1>
+            <p>Upload an image to identify objects using AI-powered image classification</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-box">
+                    <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                    <h2>Upload Image</h2>
+                    <p>Drag and drop your image or click to select</p>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                </div>
+                <p class="file-info">Supported formats: PNG, JPG, JPEG, GIF, BMP (Max 16MB)</p>
+            </div>
+
+            <div class="preview-section" id="previewSection" style="display: none;">
+                <div class="image-preview">
+                    <img id="previewImage" alt="Preview" />
+                </div>
+                <div class="controls">
+                    <button class="btn btn-upload" id="uploadBtn">Analyze Image</button>
+                    <button class="btn btn-secondary" id="resetBtn">Upload Another</button>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="loading" id="loadingSpinner">
+                    <div class="spinner"></div>
+                    <p>Analyzing image...</p>
+                </div>
+                <div class="results" id="results" style="display: none;">
+                    <div class="top-prediction">
+                        <h3>Top Prediction</h3>
+                        <div class="prediction-card">
+                            <div class="class-name" id="topClass"></div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="topConfidenceBar"></div>
+                            </div>
+                            <div class="confidence-text"><span id="topConfidenceText"></span>%</div>
+                        </div>
+                    </div>
+
+                    <div class="all-predictions">
+                        <h3>Top 5 Predictions</h3>
+                        <div class="predictions-list" id="predictionsList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-section" id="errorSection" style="display: none;">
+                <div class="error-message">
+                    <p id="errorText"></p>
+                    <button class="btn btn-secondary" id="errorRetryBtn">Try Again</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Image Recognition System using TensorFlow/Keras with MobileNetV2</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
